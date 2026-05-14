@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>US Plumbing — Dickson County, TN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink:    '#04091a',
+            navy:   { DEFAULT: '#0a1e4a', light: '#1a3060' },
+            accent: { DEFAULT: '#1565C0', light: '#1e88e5' },
+            cta:    '#f05a28',
+            muted:  '#4a6fa5',
+          },
+          fontFamily: {
+            heading: ['"Bricolage Grotesque"', 'sans-serif'],
+            body:    ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: #04091a; color: #f1f5f9; overflow-x: hidden; }
+    body.loading { overflow: hidden; }
+
+    :root {
+      --ink:        #04091a;
+      --navy:       #0a1e4a;
+      --accent:     #1565C0;
+      --accent-lt:  #1e88e5;
+      --cta:        #f05a28;
+      --muted:      #4a6fa5;
+      --nav-h:      72px;
+    }
+
+    /* ── Loader ─────────────────────────────────────── */
+    #loader {
+      position: fixed; inset: 0;
+      background: var(--ink);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    #loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-brand {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.4rem; font-weight: 800;
+      color: white; letter-spacing: 0.05em; margin-bottom: 2rem;
+    }
+    .loader-track {
+      width: 240px; height: 2px;
+      background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden;
+    }
+    #loader-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-lt));
+      border-radius: 2px; transition: width 0.12s ease;
+    }
+    #loader-percent {
+      font-size: 0.75rem; color: var(--muted);
+      margin-top: 0.6rem; letter-spacing: 0.1em;
+    }
+
+    /* ── Nav ────────────────────────────────────────── */
+    #site-header {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      display: flex; align-items: center;
+      padding: 0 40px; z-index: 1000;
+      background: transparent;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      transition: background 0.4s ease, border-color 0.4s ease;
+    }
+    #site-header.scrolled {
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(20px);
+      border-bottom-color: #e2e8f0;
+    }
+    .nav-brand {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.1rem; font-weight: 800;
+      color: white; text-decoration: none;
+      letter-spacing: 0.02em; white-space: nowrap;
+      transition: color 0.4s;
+    }
+    #site-header.scrolled .nav-brand { color: var(--navy); }
+    #nav-links {
+      display: flex; align-items: center; gap: 2rem;
+      list-style: none; margin: 0 auto;
+    }
+    #nav-links a {
+      font-size: 0.875rem; font-weight: 500;
+      color: rgba(255,255,255,0.75); text-decoration: none;
+      transition: color 0.3s;
+    }
+    #nav-links a:hover { color: white; }
+    #site-header.scrolled #nav-links a { color: #475569; }
+    #site-header.scrolled #nav-links a:hover { color: var(--navy); }
+    .nav-right { display: flex; align-items: center; gap: 1rem; flex-shrink: 0; }
+    .nav-phone {
+      font-size: 0.875rem; font-weight: 600;
+      color: rgba(255,255,255,0.85); text-decoration: none;
+      transition: color 0.4s;
+    }
+    #site-header.scrolled .nav-phone { color: var(--navy); }
+    .nav-cta {
+      background: var(--accent); color: white;
+      font-size: 0.8rem; font-weight: 700;
+      padding: 0.5rem 1.1rem; border-radius: 6px;
+      text-decoration: none; white-space: nowrap;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .nav-cta:hover { background: var(--accent-lt); transform: translateY(-1px); }
+    #site-header.scrolled .nav-cta { background: var(--cta); }
+    #site-header.scrolled .nav-cta:hover { background: #d94f22; }
+    #nav-toggle {
+      display: none; background: none; border: none;
+      cursor: pointer; padding: 6px; color: white;
+      transition: color 0.4s;
+    }
+    #site-header.scrolled #nav-toggle { color: var(--navy); }
+
+    /* ── Canvas ─────────────────────────────────────── */
+    #canvas-wrap {
+      position: fixed; right: 0; top: 0;
+      width: 67vw; height: 100vh; z-index: 1;
+      background: var(--ink);
+      opacity: 0; transition: opacity 0.6s ease;
+      pointer-events: none; overflow: hidden;
+    }
+    #canvas-wrap.visible { opacity: 1; }
+    #canvas-wrap::before {
+      content: '';
+      position: absolute; inset: 0 auto 0 0;
+      width: 100px; z-index: 10; pointer-events: none;
+      background: linear-gradient(to right, var(--ink), transparent);
+    }
+    #canvas { display: block; }
+
+    /* ── Hero ───────────────────────────────────────── */
+    #scroll-container { position: relative; z-index: 5; }
+    .hero-panel {
+      width: 36vw; min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: calc(var(--nav-h) + 56px) 4vw 80px 7vw;
+      position: relative; z-index: 5;
+    }
+    .panel-label {
+      font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--accent-lt); margin-bottom: 1.25rem;
+    }
+    .panel-heading {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(2.5rem, 3.8vw, 4.6rem);
+      font-weight: 800; line-height: 1.04;
+      color: white; margin-bottom: 1.2rem;
+    }
+    .panel-body {
+      font-size: 1rem; line-height: 1.72;
+      color: rgba(255,255,255,0.58); max-width: 36ch;
+      margin-bottom: 1.5rem;
+    }
+    .panel-el { opacity: 0; transform: translateY(32px); }
+    .scroll-hint {
+      display: flex; align-items: center; gap: 0.45rem;
+      font-size: 0.73rem; color: rgba(255,255,255,0.28);
+      letter-spacing: 0.09em; margin-top: 0.5rem;
+    }
+    .scroll-hint svg { animation: nudge 2s ease-in-out infinite; }
+    @keyframes nudge { 0%,100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+    .hero-btn-primary {
+      display: inline-flex; align-items: center;
+      background: var(--cta); color: white;
+      font-size: 0.95rem; font-weight: 700;
+      padding: 0.85rem 1.75rem; border-radius: 8px;
+      text-decoration: none; margin-right: 0.75rem; margin-bottom: 0.75rem;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+    .hero-btn-primary:hover { background: #d94f22; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(240,90,40,0.35); }
+    .hero-btn-secondary {
+      display: inline-flex; align-items: center;
+      border: 1.5px solid rgba(255,255,255,0.28); color: rgba(255,255,255,0.8);
+      font-size: 0.95rem; font-weight: 600;
+      padding: 0.85rem 1.75rem; border-radius: 8px;
+      text-decoration: none; margin-bottom: 0.75rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .hero-btn-secondary:hover { border-color: white; color: white; }
+
+    /* ── Post-hero ──────────────────────────────────── */
+    .post-hero { position: relative; z-index: 10; }
+    .reveal-item {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal-item.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── FAQ ────────────────────────────────────────── */
+    .faq-item { border-bottom: 1px solid #e2e8f0; }
+    .faq-question {
+      width: 100%; text-align: left;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem; font-weight: 600; color: #0a1e4a;
+      background: none; border: none; cursor: pointer;
+      gap: 1rem;
+    }
+    .faq-icon { flex-shrink: 0; transition: transform 0.3s; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-answer {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+    .faq-item.open .faq-answer { max-height: 180px; }
+    .faq-answer p { font-size: 0.95rem; color: #475569; line-height: 1.7; padding-bottom: 1.25rem; }
+
+    /* ── Mobile ─────────────────────────────────────── */
+    @media (max-width: 768px) {
+      #canvas-wrap { display: none; }
+      .hero-panel {
+        width: 100%; min-height: 100svh;
+        padding: calc(var(--nav-h) + 40px) 6vw 60px;
+      }
+      #site-header { padding: 0 20px; }
+      #nav-links { display: none; }
+      #nav-links.open {
+        display: flex; flex-direction: column; gap: 0;
+        position: fixed; top: var(--nav-h); left: 0; right: 0;
+        background: rgba(255,255,255,0.98);
+        backdrop-filter: blur(20px);
+        padding: 0.5rem 0;
+        border-bottom: 1px solid #e2e8f0; z-index: 999;
+      }
+      #nav-links.open li a { display: block; color: #0a1e4a; padding: 0.75rem 1.5rem; }
+      #nav-toggle { display: flex; }
+      .nav-phone { display: none; }
+    }
+  </style>
+</head>
+<body class="loading">
+
+<!-- ── Loader ─────────────────────────────────────────── -->
+<div id="loader">
+  <div class="loader-brand">US Plumbing</div>
+  <div class="loader-track"><div id="loader-bar"></div></div>
+  <div id="loader-percent">0%</div>
+</div>
+
+<!-- ── Canvas (fixed right panel) ────────────────────── -->
+<div id="canvas-wrap">
+  <canvas id="canvas"></canvas>
+</div>
+
+<!-- ── Nav ───────────────────────────────────────────── -->
+<header id="site-header">
+  <a href="#" class="nav-brand">US Plumbing</a>
+  <ul id="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="tel:6157893299" class="nav-phone">(615) 789-3299</a>
+    <a href="#contact" class="nav-cta">Free Estimate</a>
+  </div>
+  <button id="nav-toggle" aria-expanded="false" aria-label="Toggle menu">
+    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+    </svg>
+  </button>
+</header>
+
+<!-- ── Hero: 4 scroll panels ─────────────────────────── -->
+<div id="scroll-container">
+
+  <div class="hero-panel">
+    <span class="panel-label panel-el">001 / US Plumbing</span>
+    <h1 class="panel-heading panel-el">Plumbing Fixed Right.<br>Guaranteed.</h1>
+    <p class="panel-body panel-el">Serving Dickson County since day one. US Plumbing shows up, gets it done, and stands behind every job.</p>
+    <div class="scroll-hint panel-el">
+      <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+      </svg>
+      Scroll to explore
+    </div>
+  </div>
+
+  <div class="hero-panel">
+    <span class="panel-label panel-el">002 / Pricing</span>
+    <h2 class="panel-heading panel-el">Fair Price.<br>Every Time.</h2>
+    <p class="panel-body panel-el">No surprise invoices. No upsells. Just honest work at a price that makes sense — the way plumbing should be.</p>
+  </div>
+
+  <div class="hero-panel">
+    <span class="panel-label panel-el">003 / Trust</span>
+    <h2 class="panel-heading panel-el">Local. Licensed.<br>Reliable.</h2>
+    <p class="panel-body panel-el">Based in Charlotte, TN. We're your neighbors, and we treat every job like it's our own home.</p>
+  </div>
+
+  <div class="hero-panel">
+    <span class="panel-label panel-el">004 / Ready</span>
+    <h2 class="panel-heading panel-el">Let's Fix It<br>Today.</h2>
+    <p class="panel-body panel-el">Call or book online — we'll handle the rest.</p>
+    <div class="panel-el">
+      <a href="tel:6157893299" class="hero-btn-primary">Call (615) 789-3299</a>
+      <a href="#contact" class="hero-btn-secondary">Get Free Estimate</a>
+    </div>
+  </div>
+
+</div><!-- /#scroll-container -->
+
+
+<!-- ════════════════════════════════════════════════════
+     POST-HERO SECTIONS
+════════════════════════════════════════════════════ -->
+
+<!-- Metrics Strip -->
+<section class="post-hero py-14" style="background:#0a1e4a;">
+  <div class="max-w-6xl mx-auto px-8">
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-8 text-center">
+      <div class="reveal-item">
+        <div class="font-heading text-4xl font-extrabold text-white mb-1">
+          4.58<span style="color:#1e88e5;font-size:1.5rem;">★</span>
+        </div>
+        <div class="text-xs font-semibold uppercase tracking-widest" style="color:#4a6fa5;">Google Rating</div>
+      </div>
+      <div class="reveal-item">
+        <div class="font-heading text-4xl font-extrabold text-white mb-1">
+          <span class="metric-number" data-value="500">0</span>+
+        </div>
+        <div class="text-xs font-semibold uppercase tracking-widest" style="color:#4a6fa5;">Jobs Completed</div>
+      </div>
+      <div class="reveal-item">
+        <div class="font-heading text-3xl font-extrabold text-white mb-1">Same-Day</div>
+        <div class="text-xs font-semibold uppercase tracking-widest" style="color:#4a6fa5;">Available</div>
+      </div>
+      <div class="reveal-item">
+        <div class="font-heading text-3xl font-extrabold text-white mb-1">Licensed</div>
+        <div class="text-xs font-semibold uppercase tracking-widest" style="color:#4a6fa5;">& Insured</div>
+      </div>
+      <div class="reveal-item">
+        <div class="font-heading text-3xl font-extrabold text-white mb-1">Free</div>
+        <div class="text-xs font-semibold uppercase tracking-widest" style="color:#4a6fa5;">Estimates</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Problem Section -->
+<section id="services" class="post-hero bg-white py-24">
+  <div class="max-w-6xl mx-auto px-8">
+    <div class="max-w-2xl mb-16 reveal-item">
+      <p class="text-sm font-semibold uppercase tracking-widest mb-3" style="color:#1565C0;">The Problem</p>
+      <h2 class="font-heading text-4xl md:text-5xl font-extrabold leading-tight" style="color:#0a1e4a;">
+        Tired of Plumbing Problems That Never Really Get Fixed?
+      </h2>
+      <p class="mt-4 text-slate-400 text-lg">Sound familiar? You're not alone.</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="reveal-item bg-slate-50 rounded-xl p-8 border border-slate-100">
+        <div class="text-3xl mb-4">💧</div>
+        <h3 class="font-heading text-xl font-bold mb-2" style="color:#0a1e4a;">Burst or Leaking Pipes</h3>
+        <p class="text-slate-500 leading-relaxed">Water damage doesn't wait. Every minute a pipe leaks, you're watching money pour out — and risking your walls, floors, and foundation.</p>
+      </div>
+      <div class="reveal-item bg-slate-50 rounded-xl p-8 border border-slate-100">
+        <div class="text-3xl mb-4">🚿</div>
+        <h3 class="font-heading text-xl font-bold mb-2" style="color:#0a1e4a;">Clogged Drains & Backups</h3>
+        <p class="text-slate-500 leading-relaxed">Store-bought solutions are a temporary fix. A real blockage keeps coming back until someone gets in there and actually clears it for good.</p>
+      </div>
+      <div class="reveal-item bg-slate-50 rounded-xl p-8 border border-slate-100">
+        <div class="text-3xl mb-4">🔥</div>
+        <h3 class="font-heading text-xl font-bold mb-2" style="color:#0a1e4a;">Water Heater Failures</h3>
+        <p class="text-slate-500 leading-relaxed">Cold showers, strange noises, rusty water — your water heater is telling you something. Ignoring it turns a simple fix into a full replacement.</p>
+      </div>
+      <div class="reveal-item bg-slate-50 rounded-xl p-8 border border-slate-100">
+        <div class="text-3xl mb-4">💸</div>
+        <h3 class="font-heading text-xl font-bold mb-2" style="color:#0a1e4a;">Overpriced Service Calls</h3>
+        <p class="text-slate-500 leading-relaxed">You call someone, they quote you double what you expected, and half the time the problem's back a month later. That's not how it should work.</p>
+      </div>
+    </div>
+    <p class="mt-12 text-center text-lg font-semibold text-slate-400 reveal-item">There's a better way.</p>
+  </div>
+</section>
+
+<!-- Solution / About -->
+<section class="post-hero bg-slate-50 py-24">
+  <div class="max-w-6xl mx-auto px-8">
+    <div class="grid md:grid-cols-2 gap-16 items-center">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-widest mb-3 reveal-item" style="color:#1565C0;">About Us</p>
+        <h2 class="font-heading text-4xl md:text-5xl font-extrabold leading-tight mb-6 reveal-item" style="color:#0a1e4a;">
+          That's Exactly Why US Plumbing Exists.
+        </h2>
+        <p class="text-slate-600 leading-relaxed mb-4 reveal-item">We're a local plumbing company based right here in Charlotte, TN — serving Dickson County and the surrounding area. We built this business on a simple idea: do the job right, charge a fair price, and treat every customer like a neighbor.</p>
+        <p class="text-slate-600 leading-relaxed reveal-item">Because in a small county like ours, reputation is everything. We're not a call center. We're your community plumber.</p>
+      </div>
+      <div class="grid gap-5">
+        <div class="reveal-item flex items-start gap-4 bg-white rounded-xl p-6 shadow-sm border border-slate-100">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background:#1565C0;">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <div>
+            <h3 class="font-heading font-bold mb-1" style="color:#0a1e4a;">Local Knowledge</h3>
+            <p class="text-slate-500 text-sm">We know Dickson County homes inside and out. No learning curve, no wasted time.</p>
+          </div>
+        </div>
+        <div class="reveal-item flex items-start gap-4 bg-white rounded-xl p-6 shadow-sm border border-slate-100">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background:#1565C0;">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div>
+            <h3 class="font-heading font-bold mb-1" style="color:#0a1e4a;">Fair, Transparent Pricing</h3>
+            <p class="text-slate-500 text-sm">You'll know the price before we start. No surprises on the invoice, ever.</p>
+          </div>
+        </div>
+        <div class="reveal-item flex items-start gap-4 bg-white rounded-xl p-6 shadow-sm border border-slate-100">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style="background:#1565C0;">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <div>
+            <h3 class="font-heading font-bold mb-1" style="color:#0a1e4a;">Licensed & Insured</h3>
+            <p class="text-slate-500 text-sm">Every job is fully covered. You're protected from the moment we walk in.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section id="how-it-works" class="post-hero bg-white py-24">
+  <div class="max-w-5xl mx-auto px-8 text-center">
+    <p class="text-sm font-semibold uppercase tracking-widest mb-3 reveal-item" style="color:#1565C0;">The Process</p>
+    <h2 class="font-heading text-4xl md:text-5xl font-extrabold mb-4 reveal-item" style="color:#0a1e4a;">Simple as 1-2-3</h2>
+    <p class="text-slate-500 text-lg mb-16 reveal-item">We make it easy from the first call to the final fix.</p>
+    <div class="grid md:grid-cols-3 gap-10">
+      <div class="reveal-item text-center">
+        <div class="w-20 h-20 rounded-full text-white font-heading text-2xl font-extrabold flex items-center justify-center mx-auto mb-6 shadow-lg" style="background:#1565C0;">1</div>
+        <h3 class="font-heading text-xl font-bold mb-3" style="color:#0a1e4a;">Call or Book Online</h3>
+        <p class="text-slate-500 leading-relaxed">Reach out by phone or form. We'll get back to you fast — same day, most of the time.</p>
+      </div>
+      <div class="reveal-item text-center">
+        <div class="w-20 h-20 rounded-full text-white font-heading text-2xl font-extrabold flex items-center justify-center mx-auto mb-6 shadow-lg" style="background:#1565C0;">2</div>
+        <h3 class="font-heading text-xl font-bold mb-3" style="color:#0a1e4a;">We Show Up & Diagnose</h3>
+        <p class="text-slate-500 leading-relaxed">A licensed plumber arrives, assesses the problem, and gives you a clear quote before touching anything.</p>
+      </div>
+      <div class="reveal-item text-center">
+        <div class="w-20 h-20 rounded-full text-white font-heading text-2xl font-extrabold flex items-center justify-center mx-auto mb-6 shadow-lg" style="background:#1565C0;">3</div>
+        <h3 class="font-heading text-xl font-bold mb-3" style="color:#0a1e4a;">Problem Solved. Guaranteed.</h3>
+        <p class="text-slate-500 leading-relaxed">We fix it right, clean up, and stand behind the work. If something's not right, we make it right.</p>
+      </div>
+    </div>
+    <div class="mt-14 reveal-item">
+      <a href="#contact" class="inline-flex items-center gap-2 text-white font-heading font-bold text-base px-8 py-4 rounded-xl shadow-lg transition-colors" style="background:#f05a28;" onmouseover="this.style.background='#d94f22'" onmouseout="this.style.background='#f05a28'">
+        Get Started Today →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section id="pricing" class="post-hero bg-slate-50 py-24">
+  <div class="max-w-3xl mx-auto px-8 text-center">
+    <p class="text-sm font-semibold uppercase tracking-widest mb-3 reveal-item" style="color:#1565C0;">Pricing</p>
+    <h2 class="font-heading text-4xl md:text-5xl font-extrabold mb-4 reveal-item" style="color:#0a1e4a;">No Guesswork. No Hidden Fees.</h2>
+    <p class="text-slate-500 text-lg mb-12 reveal-item">Every job is quoted individually. You'll know the number before we start — always.</p>
+    <div class="reveal-item bg-white rounded-2xl shadow-xl p-10" style="border: 2px solid #1565C0;">
+      <span class="inline-block text-white text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-6" style="background:#1565C0;">Free Estimate Included</span>
+      <h3 class="font-heading text-3xl font-extrabold mb-2" style="color:#0a1e4a;">Custom Quote</h3>
+      <p class="text-slate-500 mb-8">We assess your job, give you a clear price, and get to work. Simple as that.</p>
+      <ul class="text-left space-y-3 mb-10 max-w-sm mx-auto">
+        <li class="flex items-center gap-3 text-slate-600">
+          <svg class="w-5 h-5 flex-shrink-0" style="color:#1565C0;" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          Free estimate on every job
+        </li>
+        <li class="flex items-center gap-3 text-slate-600">
+          <svg class="w-5 h-5 flex-shrink-0" style="color:#1565C0;" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          Upfront pricing before work begins
+        </li>
+        <li class="flex items-center gap-3 text-slate-600">
+          <svg class="w-5 h-5 flex-shrink-0" style="color:#1565C0;" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          No surprise charges on the invoice
+        </li>
+        <li class="flex items-center gap-3 text-slate-600">
+          <svg class="w-5 h-5 flex-shrink-0" style="color:#1565C0;" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          Fair rates for Dickson County homeowners
+        </li>
+        <li class="flex items-center gap-3 text-slate-600">
+          <svg class="w-5 h-5 flex-shrink-0" style="color:#1565C0;" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          Licensed & insured on every job
+        </li>
+      </ul>
+      <a href="tel:6157893299" class="block w-full text-white font-heading font-bold text-lg py-4 rounded-xl text-center transition-colors" style="background:#f05a28;" onmouseover="this.style.background='#d94f22'" onmouseout="this.style.background='#f05a28'">
+        Call for a Free Estimate
+      </a>
+      <p class="text-xs text-slate-400 mt-4">No obligation. We'll never pressure you into anything.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Risk Reversal -->
+<section class="post-hero py-24" style="background:#0a1e4a;">
+  <div class="max-w-4xl mx-auto px-8 text-center">
+    <div class="text-5xl mb-6 reveal-item">🛡️</div>
+    <h2 class="font-heading text-4xl md:text-5xl font-extrabold text-white mb-4 reveal-item">Try It Risk-Free</h2>
+    <p class="text-lg mb-10 reveal-item" style="color:#93b4d8;">We stand behind every job — no fine print, no runaround.</p>
+    <div class="grid md:grid-cols-3 gap-6 mb-12">
+      <div class="reveal-item rounded-xl p-6 text-left" style="background:rgba(255,255,255,0.08);">
+        <div class="text-2xl mb-3">✅</div>
+        <h3 class="font-heading font-bold text-white mb-2">Free Estimates</h3>
+        <p class="text-sm" style="color:#93b4d8;">You never pay to find out what something costs. Every estimate is on us, no obligation.</p>
+      </div>
+      <div class="reveal-item rounded-xl p-6 text-left" style="background:rgba(255,255,255,0.08);">
+        <div class="text-2xl mb-3">🔒</div>
+        <h3 class="font-heading font-bold text-white mb-2">Satisfaction Guaranteed</h3>
+        <p class="text-sm" style="color:#93b4d8;">If the work isn't right, we come back and fix it. No arguments, no excuses.</p>
+      </div>
+      <div class="reveal-item rounded-xl p-6 text-left" style="background:rgba(255,255,255,0.08);">
+        <div class="text-2xl mb-3">📋</div>
+        <h3 class="font-heading font-bold text-white mb-2">Licensed & Insured</h3>
+        <p class="text-sm" style="color:#93b4d8;">Every job is fully covered. You're protected from the moment we show up.</p>
+      </div>
+    </div>
+    <a href="#contact" class="inline-flex items-center gap-2 text-white font-heading font-bold text-lg px-10 py-4 rounded-xl shadow-xl reveal-item transition-colors" style="background:#f05a28;" onmouseover="this.style.background='#d94f22'" onmouseout="this.style.background='#f05a28'">
+      Book Risk-Free →
+    </a>
+  </div>
+</section>
+
+<!-- Social Proof Strip -->
+<section class="post-hero py-10" style="background:#1565C0;">
+  <div class="max-w-4xl mx-auto px-8 text-center">
+    <p class="text-white text-lg font-semibold reveal-item">★★★★★ &nbsp; Trusted by Dickson County homeowners</p>
+    <p class="text-sm mt-2 reveal-item" style="color:rgba(255,255,255,0.7);">4.58 stars on Google · Charlotte, TN · Serving all of Dickson County</p>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="post-hero bg-white py-24">
+  <div class="max-w-5xl mx-auto px-8">
+    <p class="text-sm font-semibold uppercase tracking-widest mb-3 text-center reveal-item" style="color:#1565C0;">Reviews</p>
+    <h2 class="font-heading text-4xl md:text-5xl font-extrabold mb-16 text-center reveal-item" style="color:#0a1e4a;">What Customers Say</h2>
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="reveal-item bg-slate-50 rounded-2xl p-8 border border-slate-100">
+        <div class="text-yellow-400 text-xl mb-4">★★★★★</div>
+        <p class="text-slate-700 text-lg leading-relaxed mb-6">"I am writing to commend the splendid service delivered by your team today. Truly impressive work from start to finish."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full text-white font-bold text-sm flex items-center justify-center" style="background:#1565C0;">SJ</div>
+          <div>
+            <div class="font-semibold" style="color:#0a1e4a;">Stephen Jackey</div>
+            <div class="text-xs text-slate-400">Dickson County, TN</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-item bg-slate-50 rounded-2xl p-8 border border-slate-100">
+        <div class="text-yellow-400 text-xl mb-4">★★★★★</div>
+        <p class="text-slate-700 text-lg leading-relaxed mb-6">"They do good work at a fair price. Exactly what you want from a plumber — no drama, no overcharging, just the job done right."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full text-white font-bold text-sm flex items-center justify-center" style="background:#1565C0;">JP</div>
+          <div>
+            <div class="font-semibold" style="color:#0a1e4a;">James J.P. Perkins</div>
+            <div class="text-xs text-slate-400">Dickson County, TN</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="post-hero bg-slate-50 py-24">
+  <div class="max-w-3xl mx-auto px-8">
+    <p class="text-sm font-semibold uppercase tracking-widest mb-3 text-center reveal-item" style="color:#1565C0;">FAQ</p>
+    <h2 class="font-heading text-4xl md:text-5xl font-extrabold mb-12 text-center reveal-item" style="color:#0a1e4a;">Common Questions</h2>
+    <div id="faq" class="reveal-item">
+      <div class="faq-item">
+        <button class="faq-question">
+          Do you serve my area?
+          <svg class="faq-icon w-5 h-5" style="color:#1565C0;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        </button>
+        <div class="faq-answer"><p>We're based in Charlotte, TN and serve all of Dickson County and surrounding areas. Call us at (615) 789-3299 and we'll confirm your location right away.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          How fast can you come out?
+          <svg class="faq-icon w-5 h-5" style="color:#1565C0;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        </button>
+        <div class="faq-answer"><p>We offer same-day service for most jobs. For emergencies like burst pipes or sewer backups, we prioritize getting to you as fast as possible. Call us directly for the fastest response.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          Are estimates really free?
+          <svg class="faq-icon w-5 h-5" style="color:#1565C0;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        </button>
+        <div class="faq-answer"><p>Yes — always. We'll come out, assess the problem, and give you a clear quote before any work begins. No obligation and no pressure.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          Are you licensed and insured?
+          <svg class="faq-icon w-5 h-5" style="color:#1565C0;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        </button>
+        <div class="faq-answer"><p>Yes. US Plumbing is fully licensed and insured in the state of Tennessee. You're protected on every job we do.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          What if I'm not satisfied with the work?
+          <svg class="faq-icon w-5 h-5" style="color:#1565C0;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        </button>
+        <div class="faq-answer"><p>We'll make it right, plain and simple. Call us and we'll come back out. Your satisfaction keeps us in business — we take it seriously.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          What types of plumbing do you handle?
+          <svg class="faq-icon w-5 h-5" style="color:#1565C0;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        </button>
+        <div class="faq-answer"><p>Leaks and burst pipes, drain cleaning, water heater repair and replacement, fixture installs, toilets, sinks, outdoor lines, and more. If it involves your plumbing, we handle it.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="post-hero py-28" style="background:linear-gradient(135deg,#04091a 0%,#0a1e4a 100%);">
+  <div class="max-w-3xl mx-auto px-8 text-center">
+    <h2 class="font-heading text-4xl md:text-6xl font-extrabold text-white mb-4 reveal-item">Ready to Get Your Plumbing Fixed?</h2>
+    <p class="text-lg mb-10 reveal-item" style="color:#93b4d8;">No commitment. Free estimate. We show up and get it done.</p>
+    <a href="tel:6157893299" class="inline-flex items-center gap-3 text-white font-heading font-extrabold text-xl px-12 py-5 rounded-2xl shadow-2xl mb-6 reveal-item transition-colors" style="background:#f05a28;" onmouseover="this.style.background='#d94f22'" onmouseout="this.style.background='#f05a28'">
+      📞 (615) 789-3299
+    </a>
+    <div class="reveal-item">
+      <a href="#contact" class="text-sm transition-colors" style="color:#4a6fa5;">Or send us a message below →</a>
+    </div>
+    <p class="text-xs mt-6 reveal-item" style="color:#2a3f6a;">No commitment required · Free estimates · Licensed & Insured</p>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="post-hero bg-white py-24">
+  <div class="max-w-4xl mx-auto px-8">
+    <p class="text-sm font-semibold uppercase tracking-widest mb-3 text-center reveal-item" style="color:#1565C0;">Get In Touch</p>
+    <h2 class="font-heading text-4xl md:text-5xl font-extrabold mb-4 text-center reveal-item" style="color:#0a1e4a;">Request a Free Estimate</h2>
+    <p class="text-slate-500 text-center mb-12 reveal-item">Fill out the form and we'll get back to you the same day.</p>
+    <form id="contact-form" class="grid md:grid-cols-2 gap-6 reveal-item">
+      <div>
+        <label class="block text-sm font-semibold mb-2" style="color:#0a1e4a;">Name</label>
+        <input type="text" name="name" required placeholder="Your name" class="w-full border border-slate-200 rounded-lg px-4 py-3 text-slate-700 focus:outline-none transition-colors" style="color:#0a1e4a;">
+      </div>
+      <div>
+        <label class="block text-sm font-semibold mb-2" style="color:#0a1e4a;">Phone</label>
+        <input type="tel" name="phone" placeholder="(615) 000-0000" class="w-full border border-slate-200 rounded-lg px-4 py-3 text-slate-700 focus:outline-none transition-colors">
+      </div>
+      <div>
+        <label class="block text-sm font-semibold mb-2" style="color:#0a1e4a;">Email</label>
+        <input type="email" name="email" placeholder="your@email.com" class="w-full border border-slate-200 rounded-lg px-4 py-3 text-slate-700 focus:outline-none transition-colors">
+      </div>
+      <div>
+        <label class="block text-sm font-semibold mb-2" style="color:#0a1e4a;">Service Needed</label>
+        <select name="service" class="w-full border border-slate-200 rounded-lg px-4 py-3 text-slate-700 focus:outline-none transition-colors">
+          <option value="">Select a service...</option>
+          <option>Leak / Burst Pipe</option>
+          <option>Drain Cleaning</option>
+          <option>Water Heater</option>
+          <option>Toilet / Sink Repair</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="md:col-span-2">
+        <label class="block text-sm font-semibold mb-2" style="color:#0a1e4a;">Tell Us What's Going On</label>
+        <textarea name="message" rows="4" placeholder="Describe the problem..." class="w-full border border-slate-200 rounded-lg px-4 py-3 text-slate-700 focus:outline-none transition-colors resize-none"></textarea>
+      </div>
+      <div class="md:col-span-2">
+        <button type="submit" class="form-submit w-full text-white font-heading font-bold text-lg py-4 rounded-xl transition-colors" style="background:#1565C0;">
+          Send Request →
+        </button>
+        <p class="text-xs text-slate-400 mt-3 text-center">We'll respond within a few hours. Usually faster.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="post-hero py-12" style="background:#04091a;">
+  <div class="max-w-6xl mx-auto px-8">
+    <div class="grid md:grid-cols-3 gap-10 mb-10">
+      <div>
+        <div class="font-heading text-xl font-extrabold text-white mb-3">US Plumbing</div>
+        <p class="text-sm leading-relaxed" style="color:#4a6fa5;">Dickson County's trusted local plumber. Fair prices, quality work, and a commitment to doing it right every time.</p>
+      </div>
+      <div>
+        <div class="font-semibold text-white mb-3">Quick Links</div>
+        <ul class="space-y-2 text-sm" style="color:#4a6fa5;">
+          <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
+          <li><a href="#how-it-works" class="hover:text-white transition-colors">How It Works</a></li>
+          <li><a href="#pricing" class="hover:text-white transition-colors">Pricing</a></li>
+          <li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-semibold text-white mb-3">Contact</div>
+        <div class="space-y-2 text-sm" style="color:#4a6fa5;">
+          <p><a href="tel:6157893299" class="hover:text-white transition-colors">(615) 789-3299</a></p>
+          <p>3560 TN-49<br>Charlotte, TN 37036</p>
+          <p>Serving all of Dickson County</p>
+        </div>
+      </div>
+    </div>
+    <div class="border-t pt-8 flex flex-col md:flex-row items-center justify-between gap-4" style="border-color:#0d1f3c;">
+      <p class="text-sm" style="color:#2a3f6a;">© 2025 US Plumbing. All rights reserved.</p>
+      <p class="text-xs" style="color:#1a2d4a;">Licensed & Insured · Charlotte, TN</p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ── Scripts ──────────────────────────────────────────── -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  const FRAME_COUNT = 241;
+  const FRAME_SPEED = 1.4;
+  const FIRST_BATCH = 12;
+  const IMG_EXT = 'jpg';
+
+  var frames = new Array(FRAME_COUNT).fill(null);
+  var currentFrame = 0;
+  var bgColor = '#04091a';
+  var lenis;
+  var canvasReady = false;
+
+  var loader     = document.getElementById('loader');
+  var loaderBar  = document.getElementById('loader-bar');
+  var loaderPct  = document.getElementById('loader-percent');
+  var canvasWrap = document.getElementById('canvas-wrap');
+  var canvas     = document.getElementById('canvas');
+  var ctx        = canvas.getContext('2d');
+  var scrollCont = document.getElementById('scroll-container');
+  var header     = document.getElementById('site-header');
+
+  // ── Canvas sizing ─────────────────────────────────────
+  function sizeCanvas() {
+    var dpr = window.devicePixelRatio || 1;
+    var w = canvasWrap.offsetWidth;
+    var h = canvasWrap.offsetHeight;
+    canvas.width  = w * dpr;
+    canvas.height = h * dpr;
+    canvas.style.width  = w + 'px';
+    canvas.style.height = h + 'px';
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.scale(dpr, dpr);
+    if (canvasReady) drawFrame(currentFrame);
+  }
+  window.addEventListener('resize', sizeCanvas);
+  sizeCanvas();
+
+  // ── Frame drawing ─────────────────────────────────────
+  function sampleBgColor(img) {
+    var tmp = document.createElement('canvas');
+    tmp.width = 4; tmp.height = 4;
+    var tc = tmp.getContext('2d');
+    tc.drawImage(img, 0, 0, 4, 4);
+    var d = tc.getImageData(0, 0, 1, 1).data;
+    return 'rgb(' + d[0] + ',' + d[1] + ',' + d[2] + ')';
+  }
+
+  function drawFrame(index) {
+    var img = frames[index];
+    if (!img || !img.complete) return;
+    var cw = canvasWrap.offsetWidth;
+    var ch = canvasWrap.offsetHeight;
+    var iw = img.naturalWidth;
+    var ih = img.naturalHeight;
+    var scale = Math.max(cw / iw, ch / ih) * 0.92;
+    var dw = iw * scale;
+    var dh = ih * scale;
+    var dx = (cw - dw) / 2;
+    var dy = (ch - dh) / 2;
+    ctx.fillStyle = bgColor;
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.drawImage(img, dx, dy, dw, dh);
+  }
+
+  // ── Frame loading ─────────────────────────────────────
+  function framePath(i) {
+    return 'frames/frame_' + String(i).padStart(4, '0') + '.' + IMG_EXT;
+  }
+
+  function loadImage(index) {
+    return new Promise(function (resolve) {
+      var img = new Image();
+      img.onload  = function () { frames[index] = img; resolve(img); };
+      img.onerror = function () { resolve(null); };
+      img.src = framePath(index + 1);
+    });
+  }
+
+  var loaded = 0;
+  function updateProgress() {
+    loaded++;
+    var pct = Math.round((loaded / FRAME_COUNT) * 100);
+    loaderBar.style.width = pct + '%';
+    loaderPct.textContent = pct + '%';
+  }
+
+  async function preloadFrames() {
+    // Phase 1: first batch for fast first paint
+    var firstBatch = [];
+    for (var i = 0; i < Math.min(FIRST_BATCH, FRAME_COUNT); i++) {
+      firstBatch.push(loadImage(i).then(function (img) { updateProgress(); return img; }));
+    }
+    await Promise.all(firstBatch);
+
+    if (frames[0]) bgColor = sampleBgColor(frames[0]);
+    drawFrame(0);
+    canvasReady = true;
+
+    // Phase 2: rest in background
+    var rest = [];
+    for (var j = FIRST_BATCH; j < FRAME_COUNT; j++) {
+      rest.push(loadImage(j).then(function (img) { updateProgress(); return img; }));
+    }
+    await Promise.all(rest);
+
+    hideLoader();
+  }
+
+  function hideLoader() {
+    loader.classList.add('hidden');
+    canvasWrap.classList.add('visible');
+    document.body.classList.remove('loading');
+    initSite();
+  }
+
+  // ── Lenis ─────────────────────────────────────────────
+  function initLenis() {
+    lenis = new Lenis({
+      duration: 1.2,
+      easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+      smoothWheel: true,
+    });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  // ── Navbar ────────────────────────────────────────────
+  function initNavbar() {
+    ScrollTrigger.create({
+      trigger: scrollCont,
+      start: 'bottom 70%',
+      onEnter:     function () { header.classList.add('scrolled'); },
+      onLeaveBack: function () { header.classList.remove('scrolled'); },
+    });
+
+    var toggle   = document.getElementById('nav-toggle');
+    var navLinks = document.getElementById('nav-links');
+    if (toggle && navLinks) {
+      toggle.addEventListener('click', function () {
+        var open = navLinks.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open);
+      });
+      navLinks.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () { navLinks.classList.remove('open'); });
+      });
+    }
+  }
+
+  // ── Hero panels ───────────────────────────────────────
+  function initHeroPanels() {
+    var panels = document.querySelectorAll('.hero-panel');
+    panels.forEach(function (panel, i) {
+      var els = panel.querySelectorAll('.panel-el');
+      if (i === 0) {
+        gsap.to(els, { opacity: 1, y: 0, duration: 0.9, stagger: 0.13, delay: 0.2, ease: 'power3.out' });
+      } else {
+        ScrollTrigger.create({
+          trigger: panel,
+          start: 'top 78%',
+          once: true,
+          onEnter: function () {
+            gsap.to(els, { opacity: 1, y: 0, duration: 0.85, stagger: 0.12, ease: 'power3.out' });
+          },
+        });
+      }
+    });
+  }
+
+  // ── Frame scrubbing ───────────────────────────────────
+  function initFrameAnimation() {
+    ScrollTrigger.create({
+      trigger: scrollCont,
+      start: 'top top',
+      end: 'bottom bottom',
+      scrub: true,
+      onUpdate: function (self) {
+        var accelerated = Math.min(self.progress * FRAME_SPEED, 1);
+        var index = Math.min(Math.floor(accelerated * FRAME_COUNT), FRAME_COUNT - 1);
+        if (index !== currentFrame) {
+          currentFrame = index;
+          if (index % 20 === 0 && frames[index]) bgColor = sampleBgColor(frames[index]);
+          requestAnimationFrame(function () { drawFrame(currentFrame); });
+        }
+      },
+    });
+  }
+
+  // ── Canvas fade out when hero ends ────────────────────
+  function initCanvasFade() {
+    ScrollTrigger.create({
+      trigger: scrollCont,
+      start: 'bottom 55%',
+      onEnter:     function () { gsap.to(canvasWrap, { opacity: 0, duration: 0.55 }); },
+      onLeaveBack: function () { gsap.to(canvasWrap, { opacity: 1, duration: 0.55 }); },
+    });
+  }
+
+  // ── Post-hero reveals ─────────────────────────────────
+  function initRevealAnimations() {
+    document.querySelectorAll('.reveal-item').forEach(function (el) {
+      ScrollTrigger.create({
+        trigger: el,
+        start: 'top 88%',
+        once: true,
+        onEnter: function () { el.classList.add('visible'); },
+      });
+    });
+  }
+
+  // ── Metric counters ───────────────────────────────────
+  function initMetricCounters() {
+    document.querySelectorAll('.metric-number').forEach(function (el) {
+      var target = parseFloat(el.dataset.value);
+      ScrollTrigger.create({
+        trigger: el,
+        start: 'top 85%',
+        once: true,
+        onEnter: function () {
+          gsap.fromTo(el, { textContent: 0 }, {
+            textContent: target,
+            duration: 1.6,
+            ease: 'power1.out',
+            snap: { textContent: 1 },
+            onUpdate: function () {
+              el.textContent = Math.round(gsap.getProperty(el, 'textContent'));
+            },
+          });
+        },
+      });
+    });
+  }
+
+  // ── FAQ accordion ─────────────────────────────────────
+  function initFAQ() {
+    document.querySelectorAll('.faq-item').forEach(function (item) {
+      item.querySelector('.faq-question').addEventListener('click', function () {
+        var isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(function (i) { i.classList.remove('open'); });
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+  }
+
+  // ── Contact form ──────────────────────────────────────
+  function initContactForm() {
+    var form = document.getElementById('contact-form');
+    if (!form) return;
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var btn = form.querySelector('.form-submit');
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+      try {
+        var res = await fetch('https://formspree.io/f/xvzlnwbw', {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        if (res.ok) {
+          btn.textContent = 'Message Sent ✓';
+          btn.style.background = '#1565C0';
+          form.reset();
+        } else {
+          btn.textContent = 'Error — Please Try Again';
+          btn.style.background = '#c0392b';
+          btn.disabled = false;
+        }
+      } catch (_) {
+        btn.textContent = 'Error — Please Try Again';
+        btn.style.background = '#c0392b';
+        btn.disabled = false;
+      }
+    });
+  }
+
+  // ── Anchor scroll ─────────────────────────────────────
+  function initAnchorScroll() {
+    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        var href = link.getAttribute('href');
+        if (href === '#') return;
+        var target = document.querySelector(href);
+        if (target && lenis) {
+          e.preventDefault();
+          lenis.scrollTo(target, { offset: -80, duration: 1.5 });
+        }
+      });
+    });
+  }
+
+  // ── Boot ──────────────────────────────────────────────
+  function initSite() {
+    gsap.registerPlugin(ScrollTrigger);
+    initLenis();
+    initNavbar();
+    initHeroPanels();
+    initFrameAnimation();
+    initCanvasFade();
+    initRevealAnimations();
+    initMetricCounters();
+    initFAQ();
+    initContactForm();
+    initAnchorScroll();
+    ScrollTrigger.refresh();
+  }
+
+  preloadFrames();
+})();
+</script>
+
+</body>
+</html>
